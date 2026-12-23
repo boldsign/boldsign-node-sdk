@@ -12,11 +12,13 @@
 
 import { RequestFile } from './models';
 import { AuthenticationSettings } from './authenticationSettings';
+import { DocumentWitness } from './documentWitness';
 import { FormField } from './formField';
 import { IdentityVerificationSettings } from './identityVerificationSettings';
 import { KbaSettings } from './kbaSettings';
 import { PhoneNumber } from './phoneNumber';
 import { RecipientNotificationSettings } from './recipientNotificationSettings';
+import { WitnessSettings } from './witnessSettings';
 
 export class DocumentSigner {
     'id'?: string | null;
@@ -47,6 +49,8 @@ export class DocumentSigner {
     'authenticationRetryCount'?: number | null;
     'enableQes'?: boolean | null;
     'authenticationSettings'?: AuthenticationSettings;
+    'witnesses'?: Array<DocumentWitness> | null;
+    'witnessSettings'?: WitnessSettings;
 
     static discriminator: string | undefined = undefined;
 
@@ -175,6 +179,16 @@ export class DocumentSigner {
             "name": "authenticationSettings",
             "baseName": "authenticationSettings",
             "type": "AuthenticationSettings"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<DocumentWitness>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettings"
         }    ];
 
     static getAttributeTypeMap() {

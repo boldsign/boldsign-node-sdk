@@ -32,10 +32,12 @@ import { CreateTeamRequest } from './createTeamRequest';
 import { CreateTemplateRequest } from './createTemplateRequest';
 import { CreateUser } from './createUser';
 import { Creators } from './creators';
+import { CurrencyFormatSettings } from './currencyFormatSettings';
 import { CustomDomainSettings } from './customDomainSettings';
 import { CustomFieldCollection } from './customFieldCollection';
 import { CustomFieldMessage } from './customFieldMessage';
 import { CustomFormField } from './customFormField';
+import { CustomFormatSettings } from './customFormatSettings';
 import { DeleteCustomFieldReply } from './deleteCustomFieldReply';
 import { Document } from './document';
 import { DocumentCC } from './documentCC';
@@ -58,11 +60,16 @@ import { DocumentSigner } from './documentSigner';
 import { DocumentSignerDetails } from './documentSignerDetails';
 import { DocumentSignerWebhookModel } from './documentSignerWebhookModel';
 import { DocumentTags } from './documentTags';
+import { DocumentWitness } from './documentWitness';
+import { DocumentWitnessDetails } from './documentWitnessDetails';
+import { DocumentWitnessWebhookModel } from './documentWitnessWebhookModel';
 import { DownloadImageRequest } from './downloadImageRequest';
 import { EditDocumentFile } from './editDocumentFile';
 import { EditDocumentJsonFile } from './editDocumentJsonFile';
 import { EditDocumentRequest } from './editDocumentRequest';
 import { EditDocumentSigner } from './editDocumentSigner';
+import { EditDocumentWitness } from './editDocumentWitness';
+import { EditDocumentWitnessSettings } from './editDocumentWitnessSettings';
 import { EditFormField } from './editFormField';
 import { EditSenderIdentityRequest } from './editSenderIdentityRequest';
 import { EditTemplateRequest } from './editTemplateRequest';
@@ -124,6 +131,7 @@ import { ModelDate } from './modelDate';
 import { ModelError } from './modelError';
 import { ModificationDetails } from './modificationDetails';
 import { NotificationSettings } from './notificationSettings';
+import { NumberFormatSettings } from './numberFormatSettings';
 import { PageDetails } from './pageDetails';
 import { PhoneNumber } from './phoneNumber';
 import { PhoneNumberWebhookModel } from './phoneNumberWebhookModel';
@@ -173,6 +181,7 @@ import { TemplateGroupSignerWebhookModel } from './templateGroupSignerWebhookMod
 import { TemplateProperties } from './templateProperties';
 import { TemplateRecords } from './templateRecords';
 import { TemplateRole } from './templateRole';
+import { TemplateRoleWitness } from './templateRoleWitness';
 import { TemplateSender } from './templateSender';
 import { TemplateSenderDetail } from './templateSenderDetail';
 import { TemplateSenderDetails } from './templateSenderDetails';
@@ -185,6 +194,8 @@ import { TemplateSignerDetails } from './templateSignerDetails';
 import { TemplateTag } from './templateTag';
 import { TemplateTeamShare } from './templateTeamShare';
 import { TemplateTeamShareRequest } from './templateTeamShareRequest';
+import { TemplateWitnessDetails } from './templateWitnessDetails';
+import { TemplateWitnessWebhookModel } from './templateWitnessWebhookModel';
 import { TextTagDefinition } from './textTagDefinition';
 import { TextTagOffset } from './textTagOffset';
 import { UpdateGroupContact } from './updateGroupContact';
@@ -202,6 +213,9 @@ import { WebhookActorDetails } from './webhookActorDetails';
 import { WebhookContext } from './webhookContext';
 import { WebhookEvent } from './webhookEvent';
 import { WebhookEventMetadata } from './webhookEventMetadata';
+import { WitnessSettings } from './witnessSettings';
+import { WitnessSettingsDetails } from './witnessSettingsDetails';
+import { WitnessSettingsWebhookModel } from './witnessSettingsWebhookModel';
 import {
     RequestDetailedFile,
     RequestFile,
@@ -225,12 +239,19 @@ export let enumsMap: {[index: string]: any} = {
         "CreateSenderIdentityRequest.LocaleEnum": CreateSenderIdentityRequest.LocaleEnum,
         "CreateTemplateRequest.AllowedSignatureTypesEnum": CreateTemplateRequest.AllowedSignatureTypesEnum,
         "CreateUser.UserRoleEnum": CreateUser.UserRoleEnum,
+        "CurrencyFormatSettings.CurrencyCodeEnum": CurrencyFormatSettings.CurrencyCodeEnum,
+        "CurrencyFormatSettings.CurrencyDisplayEnum": CurrencyFormatSettings.CurrencyDisplayEnum,
+        "CurrencyFormatSettings.GroupSeparatorEnum": CurrencyFormatSettings.GroupSeparatorEnum,
+        "CurrencyFormatSettings.DecimalSeparatorEnum": CurrencyFormatSettings.DecimalSeparatorEnum,
+        "CurrencyFormatSettings.DigitGroupingEnum": CurrencyFormatSettings.DigitGroupingEnum,
         "CustomFormField.FieldTypeEnum": CustomFormField.FieldTypeEnum,
         "CustomFormField.FontEnum": CustomFormField.FontEnum,
         "CustomFormField.ValidationTypeEnum": CustomFormField.ValidationTypeEnum,
         "CustomFormField.TextAlignEnum": CustomFormField.TextAlignEnum,
         "CustomFormField.TextDirectionEnum": CustomFormField.TextDirectionEnum,
         "CustomFormField.ResizeOptionEnum": CustomFormField.ResizeOptionEnum,
+        "CustomFormField.FormulaFormatTypeEnum": CustomFormField.FormulaFormatTypeEnum,
+        "CustomFormatSettings.BlockSeparatorEnum": CustomFormatSettings.BlockSeparatorEnum,
         "Document.StatusEnum": Document.StatusEnum,
         "DocumentEdited.StatusEnum": DocumentEdited.StatusEnum,
         "DocumentEvent.StatusEnum": DocumentEvent.StatusEnum,
@@ -240,6 +261,7 @@ export let enumsMap: {[index: string]: any} = {
         "DocumentFormFields.ValidationtypeEnum": DocumentFormFields.ValidationtypeEnum,
         "DocumentFormFields.TextAlignEnum": DocumentFormFields.TextAlignEnum,
         "DocumentFormFields.TextDirectionEnum": DocumentFormFields.TextDirectionEnum,
+        "DocumentFormFields.FormulaFormatTypeEnum": DocumentFormFields.FormulaFormatTypeEnum,
         "DocumentFormFields.ResizeOptionEnum": DocumentFormFields.ResizeOptionEnum,
         "DocumentGroupSignerWebhookModel.StatusEnum": DocumentGroupSignerWebhookModel.StatusEnum,
         "DocumentInfo.LocaleEnum": DocumentInfo.LocaleEnum,
@@ -263,6 +285,8 @@ export let enumsMap: {[index: string]: any} = {
         "DocumentSignerDetails.SignTypeEnum": DocumentSignerDetails.SignTypeEnum,
         "DocumentSignerDetails.DeliveryModeEnum": DocumentSignerDetails.DeliveryModeEnum,
         "DocumentSignerWebhookModel.StatusEnum": DocumentSignerWebhookModel.StatusEnum,
+        "DocumentWitnessDetails.StatusEnum": DocumentWitnessDetails.StatusEnum,
+        "DocumentWitnessWebhookModel.StatusEnum": DocumentWitnessWebhookModel.StatusEnum,
         "EditDocumentFile.EditActionEnum": EditDocumentFile.EditActionEnum,
         "EditDocumentJsonFile.EditActionEnum": EditDocumentJsonFile.EditActionEnum,
         "EditDocumentRequest.ExpiryDateTypeEnum": EditDocumentRequest.ExpiryDateTypeEnum,
@@ -275,12 +299,14 @@ export let enumsMap: {[index: string]: any} = {
         "EditDocumentSigner.LanguageEnum": EditDocumentSigner.LanguageEnum,
         "EditDocumentSigner.LocaleEnum": EditDocumentSigner.LocaleEnum,
         "EditDocumentSigner.SignTypeEnum": EditDocumentSigner.SignTypeEnum,
+        "EditDocumentWitnessSettings.AuthenticationTypeEnum": EditDocumentWitnessSettings.AuthenticationTypeEnum,
         "EditFormField.EditActionEnum": EditFormField.EditActionEnum,
         "EditFormField.FieldTypeEnum": EditFormField.FieldTypeEnum,
         "EditFormField.FontEnum": EditFormField.FontEnum,
         "EditFormField.ValidationTypeEnum": EditFormField.ValidationTypeEnum,
         "EditFormField.TextAlignEnum": EditFormField.TextAlignEnum,
         "EditFormField.TextDirectionEnum": EditFormField.TextDirectionEnum,
+        "EditFormField.FormulaFormatTypeEnum": EditFormField.FormulaFormatTypeEnum,
         "EditFormField.ResizeOptionEnum": EditFormField.ResizeOptionEnum,
         "EditSenderIdentityRequest.LocaleEnum": EditSenderIdentityRequest.LocaleEnum,
         "EditTemplateRequest.AllowedSignatureTypesEnum": EditTemplateRequest.AllowedSignatureTypesEnum,
@@ -317,6 +343,7 @@ export let enumsMap: {[index: string]: any} = {
         "FormField.ValidationTypeEnum": FormField.ValidationTypeEnum,
         "FormField.TextAlignEnum": FormField.TextAlignEnum,
         "FormField.TextDirectionEnum": FormField.TextDirectionEnum,
+        "FormField.FormulaFormatTypeEnum": FormField.FormulaFormatTypeEnum,
         "FormField.ResizeOptionEnum": FormField.ResizeOptionEnum,
         "FormGroup.GroupValidationEnum": FormGroup.GroupValidationEnum,
         "GroupSigner.StatusEnum": GroupSigner.StatusEnum,
@@ -333,6 +360,9 @@ export let enumsMap: {[index: string]: any} = {
         "MergeAndSendForSignForm.ExpiryDateTypeEnum": MergeAndSendForSignForm.ExpiryDateTypeEnum,
         "MergeAndSendForSignForm.DocumentDownloadOptionEnum": MergeAndSendForSignForm.DocumentDownloadOptionEnum,
         "MergeAndSendForSignForm.AllowedSignatureTypesEnum": MergeAndSendForSignForm.AllowedSignatureTypesEnum,
+        "NumberFormatSettings.GroupSeparatorEnum": NumberFormatSettings.GroupSeparatorEnum,
+        "NumberFormatSettings.DecimalSeparatorEnum": NumberFormatSettings.DecimalSeparatorEnum,
+        "NumberFormatSettings.DigitGroupingEnum": NumberFormatSettings.DigitGroupingEnum,
         "Role.AuthenticationTypeEnum": Role.AuthenticationTypeEnum,
         "Role.DeliveryModeEnum": Role.DeliveryModeEnum,
         "Role.SignerTypeEnum": Role.SignerTypeEnum,
@@ -362,6 +392,7 @@ export let enumsMap: {[index: string]: any} = {
         "TemplateFormFields.ValidationtypeEnum": TemplateFormFields.ValidationtypeEnum,
         "TemplateFormFields.TextAlignEnum": TemplateFormFields.TextAlignEnum,
         "TemplateFormFields.TextDirectionEnum": TemplateFormFields.TextDirectionEnum,
+        "TemplateFormFields.FormulaFormatTypeEnum": TemplateFormFields.FormulaFormatTypeEnum,
         "TemplateFormFields.ResizeOptionEnum": TemplateFormFields.ResizeOptionEnum,
         "TemplateProperties.DocumentDownloadOptionEnum": TemplateProperties.DocumentDownloadOptionEnum,
         "TemplateProperties.AllowedSignatureTypesEnum": TemplateProperties.AllowedSignatureTypesEnum,
@@ -382,6 +413,7 @@ export let enumsMap: {[index: string]: any} = {
         "TemplateTeamShareRequest.ActionEnum": TemplateTeamShareRequest.ActionEnum,
         "TemplateTeamShareRequest.AccessLevelEnum": TemplateTeamShareRequest.AccessLevelEnum,
         "TextTagDefinition.TypeEnum": TextTagDefinition.TypeEnum,
+        "TextTagDefinition.FormulaFormatTypeEnum": TextTagDefinition.FormulaFormatTypeEnum,
         "TextTagDefinition.TextAlignEnum": TextTagDefinition.TextAlignEnum,
         "TextTagDefinition.TextDirectionEnum": TextTagDefinition.TextDirectionEnum,
         "TextTagDefinition.ResizeOptionEnum": TextTagDefinition.ResizeOptionEnum,
@@ -393,6 +425,8 @@ export let enumsMap: {[index: string]: any} = {
         "WebhookContext.EventTypeEnum": WebhookContext.EventTypeEnum,
         "WebhookEventMetadata.EventTypeEnum": WebhookEventMetadata.EventTypeEnum,
         "WebhookEventMetadata.EnvironmentEnum": WebhookEventMetadata.EnvironmentEnum,
+        "WitnessSettings.AuthenticationTypeEnum": WitnessSettings.AuthenticationTypeEnum,
+        "WitnessSettingsDetails.AuthenticationTypeEnum": WitnessSettingsDetails.AuthenticationTypeEnum,
 }
 
 export let typeMap: {[index: string]: any} = {
@@ -430,10 +464,12 @@ export let typeMap: {[index: string]: any} = {
     "CreateTemplateRequest": CreateTemplateRequest,
     "CreateUser": CreateUser,
     "Creators": Creators,
+    "CurrencyFormatSettings": CurrencyFormatSettings,
     "CustomDomainSettings": CustomDomainSettings,
     "CustomFieldCollection": CustomFieldCollection,
     "CustomFieldMessage": CustomFieldMessage,
     "CustomFormField": CustomFormField,
+    "CustomFormatSettings": CustomFormatSettings,
     "DeleteCustomFieldReply": DeleteCustomFieldReply,
     "Document": Document,
     "DocumentCC": DocumentCC,
@@ -456,11 +492,16 @@ export let typeMap: {[index: string]: any} = {
     "DocumentSignerDetails": DocumentSignerDetails,
     "DocumentSignerWebhookModel": DocumentSignerWebhookModel,
     "DocumentTags": DocumentTags,
+    "DocumentWitness": DocumentWitness,
+    "DocumentWitnessDetails": DocumentWitnessDetails,
+    "DocumentWitnessWebhookModel": DocumentWitnessWebhookModel,
     "DownloadImageRequest": DownloadImageRequest,
     "EditDocumentFile": EditDocumentFile,
     "EditDocumentJsonFile": EditDocumentJsonFile,
     "EditDocumentRequest": EditDocumentRequest,
     "EditDocumentSigner": EditDocumentSigner,
+    "EditDocumentWitness": EditDocumentWitness,
+    "EditDocumentWitnessSettings": EditDocumentWitnessSettings,
     "EditFormField": EditFormField,
     "EditSenderIdentityRequest": EditSenderIdentityRequest,
     "EditTemplateRequest": EditTemplateRequest,
@@ -522,6 +563,7 @@ export let typeMap: {[index: string]: any} = {
     "ModelError": ModelError,
     "ModificationDetails": ModificationDetails,
     "NotificationSettings": NotificationSettings,
+    "NumberFormatSettings": NumberFormatSettings,
     "PageDetails": PageDetails,
     "PhoneNumber": PhoneNumber,
     "PhoneNumberWebhookModel": PhoneNumberWebhookModel,
@@ -571,6 +613,7 @@ export let typeMap: {[index: string]: any} = {
     "TemplateProperties": TemplateProperties,
     "TemplateRecords": TemplateRecords,
     "TemplateRole": TemplateRole,
+    "TemplateRoleWitness": TemplateRoleWitness,
     "TemplateSender": TemplateSender,
     "TemplateSenderDetail": TemplateSenderDetail,
     "TemplateSenderDetails": TemplateSenderDetails,
@@ -583,6 +626,8 @@ export let typeMap: {[index: string]: any} = {
     "TemplateTag": TemplateTag,
     "TemplateTeamShare": TemplateTeamShare,
     "TemplateTeamShareRequest": TemplateTeamShareRequest,
+    "TemplateWitnessDetails": TemplateWitnessDetails,
+    "TemplateWitnessWebhookModel": TemplateWitnessWebhookModel,
     "TextTagDefinition": TextTagDefinition,
     "TextTagOffset": TextTagOffset,
     "UpdateGroupContact": UpdateGroupContact,
@@ -600,6 +645,9 @@ export let typeMap: {[index: string]: any} = {
     "WebhookContext": WebhookContext,
     "WebhookEvent": WebhookEvent,
     "WebhookEventMetadata": WebhookEventMetadata,
+    "WitnessSettings": WitnessSettings,
+    "WitnessSettingsDetails": WitnessSettingsDetails,
+    "WitnessSettingsWebhookModel": WitnessSettingsWebhookModel,
 }
 
 export {
@@ -637,10 +685,12 @@ export {
     CreateTemplateRequest,
     CreateUser,
     Creators,
+    CurrencyFormatSettings,
     CustomDomainSettings,
     CustomFieldCollection,
     CustomFieldMessage,
     CustomFormField,
+    CustomFormatSettings,
     DeleteCustomFieldReply,
     Document,
     DocumentCC,
@@ -663,11 +713,16 @@ export {
     DocumentSignerDetails,
     DocumentSignerWebhookModel,
     DocumentTags,
+    DocumentWitness,
+    DocumentWitnessDetails,
+    DocumentWitnessWebhookModel,
     DownloadImageRequest,
     EditDocumentFile,
     EditDocumentJsonFile,
     EditDocumentRequest,
     EditDocumentSigner,
+    EditDocumentWitness,
+    EditDocumentWitnessSettings,
     EditFormField,
     EditSenderIdentityRequest,
     EditTemplateRequest,
@@ -729,6 +784,7 @@ export {
     ModelError,
     ModificationDetails,
     NotificationSettings,
+    NumberFormatSettings,
     PageDetails,
     PhoneNumber,
     PhoneNumberWebhookModel,
@@ -778,6 +834,7 @@ export {
     TemplateProperties,
     TemplateRecords,
     TemplateRole,
+    TemplateRoleWitness,
     TemplateSender,
     TemplateSenderDetail,
     TemplateSenderDetails,
@@ -790,6 +847,8 @@ export {
     TemplateTag,
     TemplateTeamShare,
     TemplateTeamShareRequest,
+    TemplateWitnessDetails,
+    TemplateWitnessWebhookModel,
     TextTagDefinition,
     TextTagOffset,
     UpdateGroupContact,
@@ -807,6 +866,9 @@ export {
     WebhookContext,
     WebhookEvent,
     WebhookEventMetadata,
+    WitnessSettings,
+    WitnessSettingsDetails,
+    WitnessSettingsWebhookModel,
     RequestDetailedFile,
     RequestFile,
     AttributeTypeMap,

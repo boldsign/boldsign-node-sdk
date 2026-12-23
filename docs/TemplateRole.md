@@ -26,5 +26,7 @@ Name | Type | Description | Notes
 | `allowRoleDelete` | ```boolean``` |   |  |
 | `recipientNotificationSettings` | [```RecipientNotificationSettings```](RecipientNotificationSettings.md) |   |  |
 | `enableQes` | ```boolean``` |   |  |
+| `witnesses` | [```Array<DocumentWitness>```](DocumentWitness.md) |   |  |
+| `witnessSettings` | [```WitnessSettings```](WitnessSettings.md) |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)

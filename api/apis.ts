@@ -24,7 +24,7 @@ export const queryParamsSerializer = (params) => {
     return Qs.stringify(params, { arrayFormat: 'repeat' })
 }
 
-export const USER_AGENT = "boldsign-node-sdk/4.0.0";
+export const USER_AGENT = "boldsign-node-sdk/4.0.1";
 
 /**
  * Generates an object containing form data.

@@ -1,6 +1,6 @@
 {
     "name": "boldsign",
-    "version": "4.0.0",
+    "version": "4.0.1",
     "description": "NodeJS client for boldsign",
     "keywords": [
         "boldsign",

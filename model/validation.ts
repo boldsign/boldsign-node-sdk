@@ -47,6 +47,7 @@ export namespace Validation {
         Email = <any> 'Email',
         Currency = <any> 'Currency',
         Regex = <any> 'Regex',
-        None = <any> 'None'
+        None = <any> 'None',
+        CustomFormat = <any> 'CustomFormat'
     }
 }

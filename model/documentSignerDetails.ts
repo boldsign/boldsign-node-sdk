@@ -12,12 +12,14 @@
 
 import { RequestFile } from './models';
 import { DocumentFormFields } from './documentFormFields';
+import { DocumentWitnessDetails } from './documentWitnessDetails';
 import { GroupSigner } from './groupSigner';
 import { IdVerificationDetails } from './idVerificationDetails';
 import { KbaDetails } from './kbaDetails';
 import { PhoneNumber } from './phoneNumber';
 import { RecipientNotificationSettings } from './recipientNotificationSettings';
 import { SignerAuthenticationSettings } from './signerAuthenticationSettings';
+import { WitnessSettingsDetails } from './witnessSettingsDetails';
 
 export class DocumentSignerDetails {
     'id'?: string | null;
@@ -55,6 +57,8 @@ export class DocumentSignerDetails {
     'deliveryMode'?: DocumentSignerDetails.DeliveryModeEnum;
     'authenticationSettings'?: SignerAuthenticationSettings;
     'groupSigners'?: Array<GroupSigner> | null;
+    'witnesses'?: Array<DocumentWitnessDetails> | null;
+    'witnessSettings'?: WitnessSettingsDetails;
 
     static discriminator: string | undefined = undefined;
 
@@ -218,6 +222,16 @@ export class DocumentSignerDetails {
             "name": "groupSigners",
             "baseName": "groupSigners",
             "type": "Array<GroupSigner>"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<DocumentWitnessDetails>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettingsDetails"
         }    ];
 
     static getAttributeTypeMap() {

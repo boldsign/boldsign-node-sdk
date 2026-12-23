@@ -32,5 +32,7 @@ Name | Type | Description | Notes
 | `recipientNotificationSettings` | [```RecipientNotificationSettings```](RecipientNotificationSettings.md) |   |  |
 | `enableQes` | ```boolean``` |   |  |
 | `groupSigners` | [```Array<TemplateGroupSigner>```](TemplateGroupSigner.md) |   |  |
+| `witnesses` | [```Array<TemplateRoleWitness>```](TemplateRoleWitness.md) |   |  |
+| `witnessSettings` | [```WitnessSettingsDetails```](WitnessSettingsDetails.md) |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)

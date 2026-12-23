@@ -42,5 +42,9 @@ Name | Type | Description | Notes
 | `backgroundHexColor` | ```string``` |   |  |
 | `resizeOption` | ```string``` |   |  |
 | `isMasked` | ```boolean``` |   |  [default to false] |
+| `numberFormatSettings` | [```NumberFormatSettings```](NumberFormatSettings.md) |   |  |
+| `currencyFormatSettings` | [```CurrencyFormatSettings```](CurrencyFormatSettings.md) |   |  |
+| `customFormatSettings` | [```CustomFormatSettings```](CustomFormatSettings.md) |   |  |
+| `formulaFormatType` | ```string``` |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)

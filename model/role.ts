@@ -12,12 +12,14 @@
 
 import { RequestFile } from './models';
 import { AuthenticationSettings } from './authenticationSettings';
+import { DocumentWitness } from './documentWitness';
 import { ExistingFormField } from './existingFormField';
 import { FormField } from './formField';
 import { IdentityVerificationSettings } from './identityVerificationSettings';
 import { KbaSettings } from './kbaSettings';
 import { PhoneNumber } from './phoneNumber';
 import { RecipientNotificationSettings } from './recipientNotificationSettings';
+import { WitnessSettings } from './witnessSettings';
 
 export class Role {
     'roleIndex'?: number | null;
@@ -49,6 +51,8 @@ export class Role {
     'authenticationRetryCount'?: number | null;
     'enableQes'?: boolean | null;
     'authenticationSettings'?: AuthenticationSettings;
+    'witnesses'?: Array<DocumentWitness> | null;
+    'witnessSettings'?: WitnessSettings;
 
     static discriminator: string | undefined = undefined;
 
@@ -182,6 +186,16 @@ export class Role {
             "name": "authenticationSettings",
             "baseName": "authenticationSettings",
             "type": "AuthenticationSettings"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<DocumentWitness>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettings"
         }    ];
 
     static getAttributeTypeMap() {

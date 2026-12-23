@@ -16,6 +16,7 @@ export class KbaDetails {
     'type'?: string | null;
     'maximumRetryCount'?: number | null;
     'nameMatcher'?: string | null;
+    'requiredPersonalDetails'?: Array<string> | null;
     'status'?: string | null;
 
     static discriminator: string | undefined = undefined;
@@ -35,6 +36,11 @@ export class KbaDetails {
             "name": "nameMatcher",
             "baseName": "nameMatcher",
             "type": "string"
+        },
+        {
+            "name": "requiredPersonalDetails",
+            "baseName": "requiredPersonalDetails",
+            "type": "Array<string>"
         },
         {
             "name": "status",

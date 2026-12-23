@@ -50,10 +50,12 @@ model/createTeamRequest.ts
 model/createTemplateRequest.ts
 model/createUser.ts
 model/creators.ts
+model/currencyFormatSettings.ts
 model/customDomainSettings.ts
 model/customFieldCollection.ts
 model/customFieldMessage.ts
 model/customFormField.ts
+model/customFormatSettings.ts
 model/deleteCustomFieldReply.ts
 model/document.ts
 model/documentCC.ts
@@ -76,11 +78,16 @@ model/documentSigner.ts
 model/documentSignerDetails.ts
 model/documentSignerWebhookModel.ts
 model/documentTags.ts
+model/documentWitness.ts
+model/documentWitnessDetails.ts
+model/documentWitnessWebhookModel.ts
 model/downloadImageRequest.ts
 model/editDocumentFile.ts
 model/editDocumentJsonFile.ts
 model/editDocumentRequest.ts
 model/editDocumentSigner.ts
+model/editDocumentWitness.ts
+model/editDocumentWitnessSettings.ts
 model/editFormField.ts
 model/editSenderIdentityRequest.ts
 model/editTemplateRequest.ts
@@ -144,6 +151,7 @@ model/modelError.ts
 model/models.ts
 model/modificationDetails.ts
 model/notificationSettings.ts
+model/numberFormatSettings.ts
 model/pageDetails.ts
 model/phoneNumber.ts
 model/phoneNumberWebhookModel.ts
@@ -193,6 +201,7 @@ model/templateGroupSignerWebhookModel.ts
 model/templateProperties.ts
 model/templateRecords.ts
 model/templateRole.ts
+model/templateRoleWitness.ts
 model/templateSender.ts
 model/templateSenderDetail.ts
 model/templateSenderDetails.ts
@@ -205,6 +214,8 @@ model/templateSignerDetails.ts
 model/templateTag.ts
 model/templateTeamShare.ts
 model/templateTeamShareRequest.ts
+model/templateWitnessDetails.ts
+model/templateWitnessWebhookModel.ts
 model/textTagDefinition.ts
 model/textTagOffset.ts
 model/updateGroupContact.ts
@@ -222,5 +233,8 @@ model/webhookActorDetails.ts
 model/webhookContext.ts
 model/webhookEvent.ts
 model/webhookEventMetadata.ts
+model/witnessSettings.ts
+model/witnessSettingsDetails.ts
+model/witnessSettingsWebhookModel.ts
 package.json
 tsconfig.json

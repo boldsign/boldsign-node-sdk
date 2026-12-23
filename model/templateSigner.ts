@@ -13,6 +13,8 @@
 import { RequestFile } from './models';
 import { PhoneNumberWebhookModel } from './phoneNumberWebhookModel';
 import { TemplateGroupSignerWebhookModel } from './templateGroupSignerWebhookModel';
+import { TemplateWitnessWebhookModel } from './templateWitnessWebhookModel';
+import { WitnessSettingsWebhookModel } from './witnessSettingsWebhookModel';
 
 export class TemplateSigner {
     'signerName'?: string | null;
@@ -34,6 +36,8 @@ export class TemplateSigner {
     'imposeAuthentication'?: string | null;
     'allowFieldConfiguration'?: boolean;
     'roleIndex'?: number;
+    'witnesses'?: Array<TemplateWitnessWebhookModel> | null;
+    'witnessSettings'?: WitnessSettingsWebhookModel;
 
     static discriminator: string | undefined = undefined;
 
@@ -132,6 +136,16 @@ export class TemplateSigner {
             "name": "roleIndex",
             "baseName": "roleIndex",
             "type": "number"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<TemplateWitnessWebhookModel>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettingsWebhookModel"
         }    ];
 
     static getAttributeTypeMap() {

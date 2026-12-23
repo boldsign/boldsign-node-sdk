@@ -13,9 +13,12 @@
 import { RequestFile } from './models';
 import { AttachmentInfo } from './attachmentInfo';
 import { CheckboxValidationSettings } from './checkboxValidationSettings';
+import { CurrencyFormatSettings } from './currencyFormatSettings';
+import { CustomFormatSettings } from './customFormatSettings';
 import { EditableDateFieldSettings } from './editableDateFieldSettings';
 import { GroupOption } from './groupOption';
 import { ImageInfo } from './imageInfo';
+import { NumberFormatSettings } from './numberFormatSettings';
 
 export class CustomFormField {
     'fieldType': CustomFormField.FieldTypeEnum;
@@ -54,6 +57,10 @@ export class CustomFormField {
     'backgroundHexColor'?: string | null;
     'resizeOption'?: CustomFormField.ResizeOptionEnum;
     'isMasked'?: boolean | null = false;
+    'numberFormatSettings'?: NumberFormatSettings;
+    'currencyFormatSettings'?: CurrencyFormatSettings;
+    'customFormatSettings'?: CustomFormatSettings;
+    'formulaFormatType'?: CustomFormField.FormulaFormatTypeEnum;
 
     static discriminator: string | undefined = undefined;
 
@@ -237,6 +244,26 @@ export class CustomFormField {
             "name": "isMasked",
             "baseName": "isMasked",
             "type": "boolean"
+        },
+        {
+            "name": "numberFormatSettings",
+            "baseName": "numberFormatSettings",
+            "type": "NumberFormatSettings"
+        },
+        {
+            "name": "currencyFormatSettings",
+            "baseName": "currencyFormatSettings",
+            "type": "CurrencyFormatSettings"
+        },
+        {
+            "name": "customFormatSettings",
+            "baseName": "customFormatSettings",
+            "type": "CustomFormatSettings"
+        },
+        {
+            "name": "formulaFormatType",
+            "baseName": "formulaFormatType",
+            "type": "CustomFormField.FormulaFormatTypeEnum"
         }    ];
 
     static getAttributeTypeMap() {
@@ -275,7 +302,8 @@ export namespace CustomFormField {
         NumbersOnly = <any> 'NumbersOnly',
         EmailAddress = <any> 'EmailAddress',
         Currency = <any> 'Currency',
-        CustomRegex = <any> 'CustomRegex'
+        CustomRegex = <any> 'CustomRegex',
+        CustomFormat = <any> 'CustomFormat'
     }
     export enum TextAlignEnum {
         Left = <any> 'Left',
@@ -292,5 +320,11 @@ export namespace CustomFormField {
         GrowBoth = <any> 'GrowBoth',
         Fixed = <any> 'Fixed',
         AutoResizeFont = <any> 'AutoResizeFont'
+    }
+    export enum FormulaFormatTypeEnum {
+        None = <any> 'None',
+        Number = <any> 'Number',
+        DateTime = <any> 'DateTime',
+        Currency = <any> 'Currency'
     }
 }

@@ -25,5 +25,7 @@ Name | Type | Description | Notes
 | `imposeAuthentication` | ```string``` |   |  |
 | `allowFieldConfiguration` | ```boolean``` |   |  |
 | `roleIndex` | ```number``` |   |  |
+| `witnesses` | [```Array<TemplateWitnessWebhookModel>```](TemplateWitnessWebhookModel.md) |   |  |
+| `witnessSettings` | [```WitnessSettingsWebhookModel```](WitnessSettingsWebhookModel.md) |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)

@@ -33,5 +33,7 @@ Name | Type | Description | Notes
 | `lastReminderSentOn` | ```Date``` |   |  |
 | `authenticationRetryCount` | ```number``` |   |  |
 | `authenticationSettings` | [```SignerAuthenticationWebhookModel```](SignerAuthenticationWebhookModel.md) |   |  |
+| `witnesses` | [```Array<DocumentWitnessWebhookModel>```](DocumentWitnessWebhookModel.md) |   |  |
+| `witnessSettings` | [```WitnessSettingsWebhookModel```](WitnessSettingsWebhookModel.md) |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)
