@@ -44,6 +44,10 @@ Name | Type | Description | Notes
 | `backgroundHexColor` | ```string``` |   |  |
 | `tabIndex` | ```number``` |   |  |
 | `formulaFieldSettings` | [```FormulaFieldSettings```](FormulaFieldSettings.md) |   |  |
+| `numberFormatSettings` | [```NumberFormatSettings```](NumberFormatSettings.md) |   |  |
+| `currencyFormatSettings` | [```CurrencyFormatSettings```](CurrencyFormatSettings.md) |   |  |
+| `customFormatSettings` | [```CustomFormatSettings```](CustomFormatSettings.md) |   |  |
+| `formulaFormatType` | ```string``` |   |  |
 | `resizeOption` | ```string``` |   |  |
 | `allowEditFormField` | ```boolean``` |   |  |
 | `allowDeleteFormField` | ```boolean``` |   |  |

@@ -202,6 +202,8 @@ export namespace AuditTrail {
         KbaFailed = <any> 'KBAFailed',
         KbaReset = <any> 'KBAReset',
         KbaAdded = <any> 'KBAAdded',
-        KbaRemoved = <any> 'KBARemoved'
+        KbaRemoved = <any> 'KBARemoved',
+        WitnessAdded = <any> 'WitnessAdded',
+        WitnessModified = <any> 'WitnessModified'
     }
 }

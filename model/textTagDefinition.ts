@@ -14,9 +14,12 @@ import { RequestFile } from './models';
 import { AttachmentInfo } from './attachmentInfo';
 import { CollaborationSettings } from './collaborationSettings';
 import { ConditionalRule } from './conditionalRule';
+import { CurrencyFormatSettings } from './currencyFormatSettings';
+import { CustomFormatSettings } from './customFormatSettings';
 import { Font } from './font';
 import { FormulaFieldSettings } from './formulaFieldSettings';
 import { ImageInfo } from './imageInfo';
+import { NumberFormatSettings } from './numberFormatSettings';
 import { Size } from './size';
 import { TextTagOffset } from './textTagOffset';
 import { Validation } from './validation';
@@ -45,12 +48,16 @@ export class TextTagDefinition {
     'offset'?: TextTagOffset;
     'label'?: string | null;
     'tabIndex'?: number | null;
+    'formulaFieldSettings'?: FormulaFieldSettings;
+    'numberFormatSettings'?: NumberFormatSettings;
+    'currencyFormatSettings'?: CurrencyFormatSettings;
+    'customFormatSettings'?: CustomFormatSettings;
+    'formulaFormatType'?: TextTagDefinition.FormulaFormatTypeEnum;
     'dataSyncTag'?: string | null;
     'textAlign'?: TextTagDefinition.TextAlignEnum;
     'textDirection'?: TextTagDefinition.TextDirectionEnum;
     'characterSpacing'?: number;
     'characterLimit'?: number;
-    'formulaFieldSettings'?: FormulaFieldSettings;
     'resizeOption'?: TextTagDefinition.ResizeOptionEnum;
     'collaborationSettings'?: CollaborationSettings;
     'isMasked'?: boolean | null = false;
@@ -175,6 +182,31 @@ export class TextTagDefinition {
             "type": "number"
         },
         {
+            "name": "formulaFieldSettings",
+            "baseName": "formulaFieldSettings",
+            "type": "FormulaFieldSettings"
+        },
+        {
+            "name": "numberFormatSettings",
+            "baseName": "numberFormatSettings",
+            "type": "NumberFormatSettings"
+        },
+        {
+            "name": "currencyFormatSettings",
+            "baseName": "currencyFormatSettings",
+            "type": "CurrencyFormatSettings"
+        },
+        {
+            "name": "customFormatSettings",
+            "baseName": "customFormatSettings",
+            "type": "CustomFormatSettings"
+        },
+        {
+            "name": "formulaFormatType",
+            "baseName": "formulaFormatType",
+            "type": "TextTagDefinition.FormulaFormatTypeEnum"
+        },
+        {
             "name": "dataSyncTag",
             "baseName": "dataSyncTag",
             "type": "string"
@@ -198,11 +230,6 @@ export class TextTagDefinition {
             "name": "characterLimit",
             "baseName": "characterLimit",
             "type": "number"
-        },
-        {
-            "name": "formulaFieldSettings",
-            "baseName": "formulaFieldSettings",
-            "type": "FormulaFieldSettings"
         },
         {
             "name": "resizeOption",
@@ -248,6 +275,12 @@ export namespace TextTagDefinition {
         Company = <any> 'Company',
         Formula = <any> 'Formula',
         Drawing = <any> 'Drawing'
+    }
+    export enum FormulaFormatTypeEnum {
+        None = <any> 'None',
+        Number = <any> 'Number',
+        DateTime = <any> 'DateTime',
+        Currency = <any> 'Currency'
     }
     export enum TextAlignEnum {
         Left = <any> 'Left',

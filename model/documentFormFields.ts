@@ -14,10 +14,13 @@ import { RequestFile } from './models';
 import { AttachmentInfo } from './attachmentInfo';
 import { CollaborationSettings } from './collaborationSettings';
 import { ConditionalRule } from './conditionalRule';
+import { CurrencyFormatSettings } from './currencyFormatSettings';
+import { CustomFormatSettings } from './customFormatSettings';
 import { EditableDateFieldSettings } from './editableDateFieldSettings';
 import { FileInfo } from './fileInfo';
 import { FormulaFieldSettings } from './formulaFieldSettings';
 import { ImageInfo } from './imageInfo';
+import { NumberFormatSettings } from './numberFormatSettings';
 import { Rectangle } from './rectangle';
 
 export class DocumentFormFields {
@@ -58,6 +61,10 @@ export class DocumentFormFields {
     'backgroundHexColor'?: string | null;
     'tabIndex'?: number;
     'formulaFieldSettings'?: FormulaFieldSettings;
+    'numberFormatSettings'?: NumberFormatSettings;
+    'currencyFormatSettings'?: CurrencyFormatSettings;
+    'customFormatSettings'?: CustomFormatSettings;
+    'formulaFormatType'?: DocumentFormFields.FormulaFormatTypeEnum;
     'resizeOption'?: DocumentFormFields.ResizeOptionEnum;
     'allowEditFormField'?: boolean;
     'allowDeleteFormField'?: boolean;
@@ -254,6 +261,26 @@ export class DocumentFormFields {
             "type": "FormulaFieldSettings"
         },
         {
+            "name": "numberFormatSettings",
+            "baseName": "numberFormatSettings",
+            "type": "NumberFormatSettings"
+        },
+        {
+            "name": "currencyFormatSettings",
+            "baseName": "currencyFormatSettings",
+            "type": "CurrencyFormatSettings"
+        },
+        {
+            "name": "customFormatSettings",
+            "baseName": "customFormatSettings",
+            "type": "CustomFormatSettings"
+        },
+        {
+            "name": "formulaFormatType",
+            "baseName": "formulaFormatType",
+            "type": "DocumentFormFields.FormulaFormatTypeEnum"
+        },
+        {
             "name": "resizeOption",
             "baseName": "resizeOption",
             "type": "DocumentFormFields.ResizeOptionEnum"
@@ -295,7 +322,8 @@ export namespace DocumentFormFields {
         NumbersOnly = <any> 'NumbersOnly',
         EmailAddress = <any> 'EmailAddress',
         Currency = <any> 'Currency',
-        CustomRegex = <any> 'CustomRegex'
+        CustomRegex = <any> 'CustomRegex',
+        CustomFormat = <any> 'CustomFormat'
     }
     export enum TextAlignEnum {
         Left = <any> 'Left',
@@ -305,6 +333,12 @@ export namespace DocumentFormFields {
     export enum TextDirectionEnum {
         Ltr = <any> 'LTR',
         Rtl = <any> 'RTL'
+    }
+    export enum FormulaFormatTypeEnum {
+        None = <any> 'None',
+        Number = <any> 'Number',
+        DateTime = <any> 'DateTime',
+        Currency = <any> 'Currency'
     }
     export enum ResizeOptionEnum {
         GrowVertically = <any> 'GrowVertically',

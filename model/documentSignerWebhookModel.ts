@@ -12,10 +12,12 @@
 
 import { RequestFile } from './models';
 import { DocumentGroupSignerWebhookModel } from './documentGroupSignerWebhookModel';
+import { DocumentWitnessWebhookModel } from './documentWitnessWebhookModel';
 import { IdVerificationSignerWebhookModel } from './idVerificationSignerWebhookModel';
 import { KbaSignerWebhookModel } from './kbaSignerWebhookModel';
 import { PhoneNumberWebhookModel } from './phoneNumberWebhookModel';
 import { SignerAuthenticationWebhookModel } from './signerAuthenticationWebhookModel';
+import { WitnessSettingsWebhookModel } from './witnessSettingsWebhookModel';
 
 export class DocumentSignerWebhookModel {
     'signerName'?: string | null;
@@ -45,6 +47,8 @@ export class DocumentSignerWebhookModel {
     'lastReminderSentOn'?: Date | null;
     'authenticationRetryCount'?: number | null;
     'authenticationSettings'?: SignerAuthenticationWebhookModel;
+    'witnesses'?: Array<DocumentWitnessWebhookModel> | null;
+    'witnessSettings'?: WitnessSettingsWebhookModel;
 
     static discriminator: string | undefined = undefined;
 
@@ -183,6 +187,16 @@ export class DocumentSignerWebhookModel {
             "name": "authenticationSettings",
             "baseName": "authenticationSettings",
             "type": "SignerAuthenticationWebhookModel"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<DocumentWitnessWebhookModel>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettingsWebhookModel"
         }    ];
 
     static getAttributeTypeMap() {

@@ -638,7 +638,7 @@ Get summary of the document.
 ## `getEmbeddedSignLink()`
 
 ```typescript
-getEmbeddedSignLink(documentId: string, signerEmail: string, countryCode: string, phoneNumber: string, signLinkValidTill: Date, redirectUrl: string): EmbeddedSigningLink
+getEmbeddedSignLink(documentId: string, signerEmail: string, countryCode: string, phoneNumber: string, signLinkValidTill: Date, redirectUrl: string, witnessEmail: string): EmbeddedSigningLink
 ```
 
 Get sign link for Embedded Sign.
@@ -654,6 +654,7 @@ Get sign link for Embedded Sign.
 | **phoneNumber** | **string**|  | [optional] |
 | **signLinkValidTill** | **Date**|  | [optional] |
 | **redirectUrl** | **string**|  | [optional] |
+| **witnessEmail** | **string**|  | [optional] |
 
 ### Return type
 

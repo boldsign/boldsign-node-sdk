@@ -11,9 +11,11 @@
  */
 
 import { RequestFile } from './models';
+import { DocumentWitness } from './documentWitness';
 import { FormField } from './formField';
 import { PhoneNumber } from './phoneNumber';
 import { RecipientNotificationSettings } from './recipientNotificationSettings';
+import { WitnessSettings } from './witnessSettings';
 
 export class TemplateRole {
     'index': number;
@@ -39,6 +41,8 @@ export class TemplateRole {
     'allowRoleDelete'?: boolean;
     'recipientNotificationSettings'?: RecipientNotificationSettings;
     'enableQes'?: boolean | null;
+    'witnesses'?: Array<DocumentWitness> | null;
+    'witnessSettings'?: WitnessSettings;
 
     static discriminator: string | undefined = undefined;
 
@@ -142,6 +146,16 @@ export class TemplateRole {
             "name": "enableQes",
             "baseName": "enableQes",
             "type": "boolean"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<DocumentWitness>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettings"
         }    ];
 
     static getAttributeTypeMap() {

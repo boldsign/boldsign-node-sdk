@@ -31,5 +31,7 @@ Name | Type | Description | Notes
 | `authenticationRetryCount` | ```number``` |   |  |
 | `enableQes` | ```boolean``` |   |  |
 | `authenticationSettings` | [```AuthenticationSettings```](AuthenticationSettings.md) |   |  |
+| `witnesses` | [```Array<DocumentWitness>```](DocumentWitness.md) |   |  |
+| `witnessSettings` | [```WitnessSettings```](WitnessSettings.md) |   |  |
 
 [[Back to Model list]](../README.md#models) [[Back to API list]](../README.md#api-endpoints) [[Back to README]](../README.md)

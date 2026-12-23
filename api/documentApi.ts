@@ -2403,9 +2403,10 @@ export class DocumentApi {
      * @param phoneNumber 
      * @param signLinkValidTill 
      * @param redirectUrl 
+     * @param witnessEmail 
      * @param options
      */
-    public async getEmbeddedSignLink (documentId: string, signerEmail?: string, countryCode?: string, phoneNumber?: string, signLinkValidTill?: Date, redirectUrl?: string, options: optionsI = {headers: {}}) : Promise<EmbeddedSigningLink> {
+    public async getEmbeddedSignLink (documentId: string, signerEmail?: string, countryCode?: string, phoneNumber?: string, signLinkValidTill?: Date, redirectUrl?: string, witnessEmail?: string, options: optionsI = {headers: {}}) : Promise<EmbeddedSigningLink> {
         const localVarPath = this.basePath + '/v1/document/getEmbeddedSignLink';
         let localVarQueryParameters: any = {};
         let localVarHeaderParams: any = (<any>Object).assign({}, this._defaultHeaders);
@@ -2446,6 +2447,10 @@ export class DocumentApi {
 
         if (redirectUrl !== undefined) {
             localVarQueryParameters['RedirectUrl'] = ObjectSerializer.serialize(redirectUrl, "string");
+        }
+
+        if (witnessEmail !== undefined) {
+            localVarQueryParameters['WitnessEmail'] = ObjectSerializer.serialize(witnessEmail, "string");
         }
 
         (<any>Object).assign(localVarHeaderParams, options.headers);

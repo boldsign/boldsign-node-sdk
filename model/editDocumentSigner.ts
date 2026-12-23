@@ -12,6 +12,8 @@
 
 import { RequestFile } from './models';
 import { AuthenticationSettings } from './authenticationSettings';
+import { EditDocumentWitness } from './editDocumentWitness';
+import { EditDocumentWitnessSettings } from './editDocumentWitnessSettings';
 import { EditFormField } from './editFormField';
 import { IdentityVerificationSettings } from './identityVerificationSettings';
 import { KbaSettings } from './kbaSettings';
@@ -45,6 +47,8 @@ export class EditDocumentSigner {
     'authenticationRetryCount'?: number | null;
     'enableQes'?: boolean | null;
     'authenticationSettings'?: AuthenticationSettings;
+    'witnesses'?: Array<EditDocumentWitness> | null;
+    'witnessSettings'?: EditDocumentWitnessSettings;
 
     static discriminator: string | undefined = undefined;
 
@@ -178,6 +182,16 @@ export class EditDocumentSigner {
             "name": "authenticationSettings",
             "baseName": "authenticationSettings",
             "type": "AuthenticationSettings"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<EditDocumentWitness>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "EditDocumentWitnessSettings"
         }    ];
 
     static getAttributeTypeMap() {

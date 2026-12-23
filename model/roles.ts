@@ -15,6 +15,8 @@ import { PhoneNumber } from './phoneNumber';
 import { RecipientNotificationSettings } from './recipientNotificationSettings';
 import { TemplateFormFields } from './templateFormFields';
 import { TemplateGroupSigner } from './templateGroupSigner';
+import { TemplateRoleWitness } from './templateRoleWitness';
+import { WitnessSettingsDetails } from './witnessSettingsDetails';
 
 export class Roles {
     'name'?: string | null;
@@ -46,6 +48,8 @@ export class Roles {
     'recipientNotificationSettings'?: RecipientNotificationSettings;
     'enableQes'?: boolean;
     'groupSigners'?: Array<TemplateGroupSigner> | null;
+    'witnesses'?: Array<TemplateRoleWitness> | null;
+    'witnessSettings'?: WitnessSettingsDetails;
 
     static discriminator: string | undefined = undefined;
 
@@ -179,6 +183,16 @@ export class Roles {
             "name": "groupSigners",
             "baseName": "groupSigners",
             "type": "Array<TemplateGroupSigner>"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<TemplateRoleWitness>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettingsDetails"
         }    ];
 
     static getAttributeTypeMap() {

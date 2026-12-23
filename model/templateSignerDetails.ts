@@ -13,6 +13,8 @@
 import { RequestFile } from './models';
 import { PhoneNumber } from './phoneNumber';
 import { TemplateGroupSigner } from './templateGroupSigner';
+import { TemplateWitnessDetails } from './templateWitnessDetails';
+import { WitnessSettingsDetails } from './witnessSettingsDetails';
 
 export class TemplateSignerDetails {
     'signerName'?: string | null;
@@ -34,6 +36,8 @@ export class TemplateSignerDetails {
     'signType'?: TemplateSignerDetails.SignTypeEnum;
     'groupId'?: string | null;
     'groupSigners'?: Array<TemplateGroupSigner> | null;
+    'witnesses'?: Array<TemplateWitnessDetails> | null;
+    'witnessSettings'?: WitnessSettingsDetails;
 
     static discriminator: string | undefined = undefined;
 
@@ -132,6 +136,16 @@ export class TemplateSignerDetails {
             "name": "groupSigners",
             "baseName": "groupSigners",
             "type": "Array<TemplateGroupSigner>"
+        },
+        {
+            "name": "witnesses",
+            "baseName": "witnesses",
+            "type": "Array<TemplateWitnessDetails>"
+        },
+        {
+            "name": "witnessSettings",
+            "baseName": "witnessSettings",
+            "type": "WitnessSettingsDetails"
         }    ];
 
     static getAttributeTypeMap() {
